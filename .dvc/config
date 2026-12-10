@@ -1,4 +1,4 @@
 [core]
     remote = local
 ['remote "local"']
-    url = ../dvc-store
+    url = ../../dvc-store
