@@ -22,7 +22,7 @@ def test_taux_de_fraude_dans_la_plage_connue(df):
     # TODO 7 : le taux de fraude doit rester dans une plage plausible
     #          (entre 0,05 % et 2 %) ; sinon les données ne sont pas celles attendues.
     taux = df["Class"].mean()
-    assert False, "TODO 7"
+    assert 0.0005 <= taux <= 0.02, f"Taux de fraude inattendu : {taux:.4%}"
 
 
 def test_separation_stratifiee_et_reproductible(df):

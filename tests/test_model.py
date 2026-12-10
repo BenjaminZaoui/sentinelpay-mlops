@@ -35,6 +35,11 @@ def test_le_pipeline_predit_des_classes_binaires(resultats):
 
 
 def test_entrainement_reproductible():
-    # TODO 8 : entraîner deux fois le pipeline sur la même séparation et
-    #          vérifier que les métriques sont strictement identiques.
-    assert False, "TODO 8"
+    # Deux entraînements sur la même séparation doivent donner les mêmes métriques
+    X_train, X_test, y_train, y_test = separer(charger())   # même séparation
+    resultats = []
+    for _ in range(2):
+        pipeline = construire_pipeline()                     # construire le pipeline
+        pipeline.fit(X_train, y_train)
+        resultats.append(evaluer(pipeline, X_test, y_test))  # métriques sur X_test
+    assert resultats[0] == resultats[1]
